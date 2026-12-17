@@ -1,11 +1,16 @@
-// next.config.js
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  // Si tu veux autoriser d’autres domaines pour <Image src=""> :
-  images: {
-    domains: [], // par exemple ['example.com']
-  },
+  poweredByHeader: false,
+  async headers() {
+    return [{
+      source: '/:path*',
+      headers: [
+        { key: 'X-Content-Type-Options', value: 'nosniff' },
+        { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+        { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' }
+      ]
+    }];
+  }
 };
-
 module.exports = nextConfig;

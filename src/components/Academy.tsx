@@ -47,7 +47,7 @@ export default function Academy({ language, onSelect }: { language: Language; on
           {(query || category !== 'all') && <button type="button" className="reset-courses" onClick={clear}>{t('Réinitialiser','Reset')}</button>}
         </div>
       </div>
-      <div className="filter-bar academy-filters" aria-label={t('Filtrer les formations','Filter courses')}>
+      <div className="filter-bar academy-filters" role="group" aria-label={t('Filtrer les formations','Filter courses')}>
         {courseGroups.map(g => <button type="button" className={category===g.key?'active':''} key={g.key} aria-pressed={category===g.key} onClick={()=>setCategory(g.key)}>{tr(language,g.label)} <span className="filter-count">{searchCourses(language,g.key,query).length}</span></button>)}
       </div>
       {results.length > 0 ? <div className="course-grid academy-grid">

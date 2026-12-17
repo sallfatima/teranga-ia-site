@@ -57,7 +57,7 @@ const Projets = () => {
     <section className="section" id="projets" ref={sectionRef}>
       <div className="container">
         <div className="section-header">
-          <div className="section-eyebrow">Cas d'usage</div>
+          <div className="section-eyebrow">Cas d’usage</div>
           <h2 className="section-title">Projets réalisés</h2>
           <p className="section-subtitle">
             Découvrez comment nous avons aidé nos clients à concrétiser leurs ambitions IA.

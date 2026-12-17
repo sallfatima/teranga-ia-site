@@ -57,7 +57,7 @@ const Formations = () => {
           <div className="section-eyebrow">Montez en compétences</div>
           <h2 className="section-title">Formations IA</h2>
           <p className="section-subtitle">
-            Des parcours adaptés à tous les niveaux pour maîtriser l'intelligence artificielle et le machine learning.
+            Des parcours adaptés à tous les niveaux pour maîtriser l’intelligence artificielle et le machine learning.
           </p>
         </div>
 

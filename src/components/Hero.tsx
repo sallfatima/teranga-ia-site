@@ -1,14 +1,7 @@
 // src/components/Hero.tsx
-import { useEffect, useState } from 'react';
 import styles from '../styles/Hero.module.css';
 
 const Hero = () => {
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    setIsVisible(true);
-  }, []);
-
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
     if (element) {
@@ -31,12 +24,12 @@ const Hero = () => {
 
         <h1 className={styles.heroTitle}>
           Transformez vos données en{' '}
-          <span className={styles.gradientText}>avantage compétitif</span> avec l'IA
+          <span className={styles.gradientText}>avantage compétitif</span> avec l’IA
         </h1>
 
         <p className={styles.heroDesc}>
           Nous accompagnons les entreprises dans la conception, le développement et 
-          l'intégration de solutions IA et machine learning - LLM/RAG, agents IA, 
+          l’intégration de solutions IA et machine learning - LLM/RAG, agents IA, 
           data pipelines, modèles prédictifs et formations sur mesure.
         </p>
 

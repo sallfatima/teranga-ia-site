@@ -45,10 +45,10 @@ const Gains = () => {
     <section className="section" id="gains" ref={sectionRef}>
       <div className="container">
         <div className="section-header">
-          <div className="section-eyebrow">Pourquoi l'IA maintenant</div>
-          <h2 className="section-title">Les bénéfices concrets de l'IA</h2>
+          <div className="section-eyebrow">Pourquoi l’IA maintenant</div>
+          <h2 className="section-title">Les bénéfices concrets de l’IA</h2>
           <p className="section-subtitle">
-            L'intelligence artificielle n'est plus un luxe, c'est un levier essentiel pour rester compétitif.
+            L’intelligence artificielle n’est plus un luxe, c’est un levier essentiel pour rester compétitif.
           </p>
         </div>
 

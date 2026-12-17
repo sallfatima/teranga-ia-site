@@ -76,7 +76,7 @@ const Offres = () => {
           <div className="section-eyebrow">Nos offres</div>
           <h2 className="section-title">Offres adaptées à vos besoins</h2>
           <p className="section-subtitle">
-            Du diagnostic stratégique à l'industrialisation complète, nous vous accompagnons à chaque étape.
+            Du diagnostic stratégique à l’industrialisation complète, nous vous accompagnons à chaque étape.
           </p>
         </div>
 

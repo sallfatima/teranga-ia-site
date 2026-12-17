@@ -48,7 +48,7 @@ const Engagements = () => {
           <div className="section-eyebrow">Notre philosophie</div>
           <h2 className="section-title">Nos engagements</h2>
           <p className="section-subtitle">
-            Chez Teranga IA, nous plaçons l'éthique, la transparence et la co-construction au cœur de chaque mission.
+            Chez Teranga IA, nous plaçons l’éthique, la transparence et la co-construction au cœur de chaque mission.
           </p>
         </div>
 

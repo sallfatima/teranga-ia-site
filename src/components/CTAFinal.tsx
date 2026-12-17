@@ -27,7 +27,7 @@ const CTAFinal = () => {
     <section className="cta-final" ref={sectionRef}>
       <div className="container">
         <h2 className={`section-title reveal ${isVisible ? 'visible' : ''}`}>
-          Prêt à identifier vos cas d'usage à ROI rapide ?
+          Prêt à identifier vos cas d’usage à ROI rapide ?
         </h2>
         
         <p 
@@ -35,7 +35,7 @@ const CTAFinal = () => {
           style={{ transitionDelay: '0.05s' }}
         >
           Réservez un diagnostic gratuit de 30 minutes. On identifie ensemble vos priorités 
-          et les premiers cas d'usage à forte valeur.
+          et les premiers cas d’usage à forte valeur.
         </p>
 
         <div 

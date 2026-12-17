@@ -54,7 +54,7 @@ const Expertise = () => {
     >
       <div className="container">
         <div className="section-header">
-          <div className="section-eyebrow">Nos domaines d'expertise</div>
+          <div className="section-eyebrow">Nos domaines d’expertise</div>
           <h2 className="section-title">Technologies & Compétences</h2>
           <p className="section-subtitle">
             Une expertise technique pointue au service de vos projets IA et data science.

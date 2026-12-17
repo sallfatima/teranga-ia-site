@@ -1,3 +1,4 @@
+import Image from 'next/image';
 // src/components/Header.tsx
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
@@ -27,7 +28,7 @@ const Header = () => {
     <header className={`${styles.header} ${isScrolled ? styles.scrolled : ''}`}>
       <div className={styles.container}>
         <Link href="/" className={styles.headerLogo}>
-          <img src="/images/logo.png" alt="Teranga IA" className={styles.logoImg} />
+          <Image width={42} height={42} unoptimized src="/images/logo.png" alt="Teranga IA" className={styles.logoImg} />
           <span>Teranga IA</span>
         </Link>
         <nav className={`${styles.navLinks} ${isMobileMenuOpen ? styles.navLinksOpen : ''}`}>

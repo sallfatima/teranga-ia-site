@@ -1,8 +1,7 @@
 // src/components/Contact.tsx
-import { useState, useRef, useEffect, FormEvent, ChangeEvent } from 'react';
+import { useState, FormEvent, ChangeEvent } from 'react';
 
 const Contact = () => {
-  const [isVisible, setIsVisible] = useState(false);
   const [formData, setFormData] = useState({
     nom: '',
     email: '',
@@ -11,23 +10,6 @@ const Contact = () => {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
-  const sectionRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-        }
-      },
-      { threshold: 0.1 }
-    );
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-    return () => observer.disconnect();
-  }, []);
-
   const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     setFormData(prev => ({ ...prev, [name]: value }));
@@ -58,7 +40,7 @@ const Contact = () => {
       } else {
         setSubmitStatus('error');
       }
-    } catch (error) {
+    } catch {
       setSubmitStatus('error');
     } finally {
       setIsSubmitting(false);
@@ -66,12 +48,12 @@ const Contact = () => {
   };
 
   return (
-    <section className="section contact" id="contact" ref={sectionRef}>
+    <section className="section contact" id="contact">
       <div className="container">
         <div className="section-eyebrow">Parlons de votre projet</div>
         <h2 className="section-title">Contact</h2>
         <p className="section-subtitle">
-          Envie d'échanger sur un projet, une idée, ou un besoin de formation ? Contactez-nous.
+          Envie d’échanger sur un projet, une idée, ou un besoin de formation ? Contactez-nous.
         </p>
 
         <div className="contact-layout">
