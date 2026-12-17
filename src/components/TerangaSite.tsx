@@ -1,6 +1,7 @@
 import Head from 'next/head';
 import { useState, FormEvent } from 'react';
-import { Language, tr, navigation, expertise, solutions, sectors, steps, courseGroups, courses, commitments } from './siteContent';
+import { Language, tr, navigation, expertise, solutions, sectors, steps, commitments } from './siteContent';
+import Academy from './Academy';
 
 const email = 'contact@teranga-ia.com';
 const linkedin = 'https://www.linkedin.com/company/94286455';
@@ -9,7 +10,6 @@ const domain = 'https://teranga-ia.com';
 export default function TerangaSite({ language }: { language: Language }) {
   const t = (fr: string, en: string) => language === 'fr' ? fr : en;
   const [menu, setMenu] = useState(false);
-  const [filter, setFilter] = useState('all');
   const [topic, setTopic] = useState('');
   const [status, setStatus] = useState<'idle'|'sending'|'success'|'error'>('idle');
   const title = t('Teranga IA | Conseil, ingénierie IA & Data, formation', 'Teranga IA | AI & Data Consulting, Engineering and Training');
@@ -89,13 +89,7 @@ export default function TerangaSite({ language }: { language: Language }) {
         <div className="shell"><div className="section-head"><div><p className="kicker">{t('Notre méthode','Our methodology')}</p><h2>{t('De l’ambition à la réalité.','From ambition to reality.')}</h2></div><p>{t('Une démarche progressive, collaborative et orientée vers la valeur. Chaque étape produit des livrables exploitables.','A phased, collaborative, value-driven approach. Every stage produces actionable deliverables.')}</p></div><div className="steps">{steps.map((s,i)=><article key={s.title[0]}><div className="step-number">0{i+1}</div><h3>{tr(language,s.title)}</h3><p>{tr(language,s.desc)}</p><div className="step-output">{tr(language,s.output)}</div></article>)}</div>
         <a className="btn btn-light" href="#contact" onClick={()=>choose(t('Diagnostic IA','AI discovery'))}>{t('Échangeons sur vos priorités','Discuss your priorities')}</a></div>
       </section>
-      <section className="section academy-section" id="academy"><span id="formations" className="legacy-anchor"/>
-        <div className="shell"><div className="section-head"><div><p className="kicker">{t('Teranga IA Academy','Teranga IA Academy')}</p><h2>{t('Les compétences de demain, aujourd’hui.','Tomorrow’s skills, today.')}</h2></div><p>{t('Des formations opérationnelles pour les métiers, managers et équipes techniques. En présentiel ou à distance, en français ou en anglais.','Practical training for business professionals, managers and technical teams. In person or remote, in French or English.')}</p></div>
-        <div className="filter-bar" aria-label={t('Filtrer les formations','Filter courses')}>{courseGroups.map(g=><button type="button" className={filter===g.key?'active':''} key={g.key} aria-pressed={filter===g.key} onClick={()=>setFilter(g.key)}>{tr(language,g.label)}</button>)}</div>
-        <div className="course-grid">{courses.filter(c=>filter==='all'||filter===c.category).map(c=><article key={c.title[0]} className="course-card"><span className="level">{tr(language,c.level)}</span><h3>{tr(language,c.title)}</h3><p>{tr(language,c.desc)}</p><div className="tags">{c.topics.map(topic=><span key={topic}>{topic}</span>)}</div><a href="#contact" onClick={()=>choose(tr(language,c.title))}>{t('Demander le programme','Request the syllabus')}</a></article>)}</div>
-        <div className="academy-call"><div><strong>{t('Un parcours conçu pour votre équipe ?', 'A learning path designed for your team?')}</strong><p>{t('Ateliers pratiques, accompagnement de projets et programmes adaptés à vos besoins.','Practical workshops, project coaching and programmes tailored to your needs.')}</p></div><a className="btn" href="#contact" onClick={()=>choose(t('Formation sur mesure','Custom training'))}>{t('Construire mon parcours','Build my programme')}</a></div>
-        </div>
-      </section>
+      <Academy language={language} onSelect={choose}/>
       <section className="section about-section" id="about">
         <div className="shell about-layout"><div><p className="kicker">{t('Ce qui nous anime','What drives us')}</p><h2>{t('La technologie au service de l’humain.','Technology in service of people.')}</h2><p>{t('Teranga IA associe expertise technique, compréhension métier et pédagogie. Notre ambition est de rendre l’intelligence artificielle utile, maîtrisable et accessible aux organisations, de l’Afrique à l’international.','Teranga IA combines technical expertise, business understanding and education. Our ambition is to make artificial intelligence useful, manageable and accessible to organisations in Africa and beyond.')}</p><a className="ghost dark-ghost" href="#contact">{t('Collaborons ensemble','Let’s work together')}</a></div><div className="commitments">{commitments.map(c=><div key={c.title[0]}><span className="commit-mark" aria-hidden="true">✓</span><div><h3>{tr(language,c.title)}</h3><p>{tr(language,c.desc)}</p></div></div>)}</div></div>
       </section>
