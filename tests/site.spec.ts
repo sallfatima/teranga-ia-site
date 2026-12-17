@@ -92,3 +92,31 @@ test('contact: validation, simulated failure and success; no real messages', asy
   await expect(page.locator('[name=message]')).toHaveValue('');
   expect(requests).toBe(2);
 });
+
+test('deep links and offscreen sections remain navigable in both languages', async ({ page }) => {
+  for (const locale of ['/', '/en']) {
+    await page.goto(`${locale}#contact`);
+    await expect(page.locator('#contact h2')).toBeInViewport({ ratio: 0.1 });
+    await expect(page.locator('form input[name=name]')).toBeVisible();
+    for (const id of ['expertise', 'solutions', 'method', 'academy', 'about', 'contact']) {
+      await page.goto('about:blank');
+      await page.goto(`${locale}#${id}`);
+      await expect(page.locator(`#${id} h2`).first()).toBeInViewport({ ratio: 0.1 });
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    }
+    await page.goto('about:blank');
+    await page.goto(`${locale}#formations`);
+    await expect(page.locator('#academy h2')).toBeInViewport({ ratio: 0.1 });
+    await expect(page.getByRole('searchbox')).toBeVisible();
+    await page.goto('about:blank');
+    await page.goto(locale);
+    await expect(page.locator('.hero-art img')).toBeVisible();
+    expect(await page.locator('script[src]').evaluateAll(scripts => scripts.map(script => script.getAttribute('src')))).toEqual(['/scripts/site-interactions.js']);
+    await expect.poll(() => page.locator('.hero-art img').evaluate(img => (img as HTMLImageElement).complete && (img as HTMLImageElement).naturalWidth > 0)).toBe(true);
+    await expect.poll(() => page.evaluate(() => document.fonts.check('16px RobotoLocal'))).toBe(true);
+    const primaryCta = page.locator('.hero-actions .btn');
+    await primaryCta.click();
+    await expect(page.locator('#contact h2')).toBeInViewport({ ratio: 0.1 });
+    await expect(page.locator('[name=topic]')).toHaveValue(locale === '/' ? 'Diagnostic IA' : 'AI discovery');
+  }
+});

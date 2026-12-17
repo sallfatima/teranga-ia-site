@@ -12,7 +12,7 @@ export default function PrivacyPage({ language }: { language: Language }) {
   const title = t('Confidentialité et données | Teranga IA', 'Privacy and data | Teranga IA');
   return <>
     <Head>
-      <title>{title}</title>
+      <title>{title}</title><link rel="preload" href="/fonts/Roboto-Regular.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
       <meta name="description" content={t('Informations sur les données transmises lors d’une demande de contact à Teranga IA.', 'Information about data submitted through Teranga IA’s contact form.')}/>
       <link rel="canonical" href={domain+(fr?'/confidentialite':'/en/privacy')}/>
       <link rel="alternate" href={domain+'/confidentialite'} hrefLang="fr"/>
